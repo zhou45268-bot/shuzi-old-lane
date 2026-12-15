@@ -114,7 +114,7 @@
   busy=true;start.hidden=true;retry.hidden=true;show("正在检查浏览器…","",0);
   try{
    if(typeof WebAssembly==="undefined")throw Error("当前网页预览不支持游戏引擎，请使用 Safari。");
-   const env=Promise.all([typeof Engine==="undefined"?script("SilkPlay-r2.js"):null,window.SilkLoomRoom?null:script("sound-m3.js?rev=context-guides-g1")]);
+   const env=Promise.all([typeof Engine==="undefined"?script("SilkPlay-r2.js"):null,window.SilkLoomRoom?null:script("sound-m3.js?rev=s17-studio-quiet1")]);
    await env;
    await game();
   }catch(e){
@@ -127,5 +127,5 @@
  start.addEventListener("click",launch);
  retry.addEventListener("click",()=>location.reload());
  // Load the tiny engine JS and audio bridge while the start card is visible. The user controls the large download.
- Promise.all([script("SilkPlay-r2.js"),script("sound-m3.js?rev=context-guides-g1")]).catch(()=>{});
+ Promise.all([script("SilkPlay-r2.js"),script("sound-m3.js?rev=s17-studio-quiet1")]).catch(()=>{});
 })();

@@ -117,7 +117,9 @@
    if(!token?.gain)return;
    const t=ctx.currentTime,g=token.gain.gain;
    g.cancelScheduledValues(t);
-   g.setTargetAtTime(enabled?token.level*(duck ? .48 : 1):0,t,fade);
+   // Tuck the studio window ambience under dialogue and interaction sounds.
+   const trim=token.id==="amb_studio" ? 0.316227766 : 1;
+   g.setTargetAtTime(enabled?token.level*trim*(duck ? .48 : 1):0,t,fade);
  }
  function bed(slot,id,level,ctx){
    const old=scenes[slot];
