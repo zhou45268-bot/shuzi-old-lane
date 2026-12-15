@@ -87,7 +87,7 @@
  window.SilkFoley=id=>{const control=id==="compass_detent"||id==="bookmark_turn";return play(control?"object-foley":"foley",id,control ? .74 : .59);};
  window.SilkScore=on=>play("score",on?"score":null,.225);
  window.SilkLoomSfx=id=>play("loom:"+id,id,.82);
- window.SilkLoomRoom=on=>play("loom-room",on?"loom_room":null,.55,true);
+ window.SilkLoomRoom=on=>play("loom-room",on?"loom_room":null,.55*0.316227766,true);
  window.SilkWarmVoice=ids=>{for(const n of ids)preload("studio_voice_"+n);};
  window.SilkLoadSceneCue=id=>preload(id);
  window.SilkPreloadSound=()=>{for(const name of ["studio_call_ring","studio_keyboard","compass_detent","bookmark_turn","amb_studio","amb_garden","amb_room","act_leaf","act_hinge","act_knot","act_observe","act_basket","act_splash","act_brush","act_wheel","act_wind_silk","act_tassel","act_pattern","loom_reed","loom_heddle","loom_shuttle","loom_spool","loom_cloth","loom_room",...Array.from({length:29},(_,i)=>"studio_voice_"+i)])preload(name)};
@@ -117,8 +117,8 @@
    if(!token?.gain)return;
    const t=ctx.currentTime,g=token.gain.gain;
    g.cancelScheduledValues(t);
-   // Tuck the studio window ambience under dialogue and interaction sounds.
-   const trim=token.id==="amb_studio" ? 0.316227766 : 1;
+   // Keep continuous ambience underneath voices and tactile effects in every scene.
+   const trim=token.id.startsWith("amb_") ? 0.316227766 : 1;
    g.setTargetAtTime(enabled?token.level*trim*(duck ? .48 : 1):0,t,fade);
  }
  function bed(slot,id,level,ctx){
